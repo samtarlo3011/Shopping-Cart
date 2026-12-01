@@ -8,6 +8,7 @@ const codes = {
 };
 
 function addToCart(cart, item) {
+  const oos = document.getElementById("oos")
   if (item.stock >= 1) {
     if (Object.values(cart).includes(item)) {
       item.count += 1;
@@ -18,7 +19,10 @@ function addToCart(cart, item) {
       item.stock -= 1;
     }
   } else {
-    return "None in stock";
+    oos.style.display = "flex"
+    const dis = document.getElementById("dis")
+    dis.addEventListener("click", function () {
+    oos.style.display = "none";})
   }
 }
 function removeFromCart(item) {
