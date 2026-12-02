@@ -8,7 +8,7 @@ const codes = {
 };
 
 function addToCart(cart, item) {
-  const oos = document.getElementById("oos")
+  const oos = document.getElementById("oos");
   if (item.stock >= 1) {
     if (Object.values(cart).includes(item)) {
       item.count += 1;
@@ -19,10 +19,11 @@ function addToCart(cart, item) {
       item.stock -= 1;
     }
   } else {
-    oos.style.display = "flex"
-    const dis = document.getElementById("dis")
+    oos.style.display = "flex";
+    const dis = document.getElementById("dis");
     dis.addEventListener("click", function () {
-    oos.style.display = "none";})
+      oos.style.display = "none";
+    });
   }
 }
 function removeFromCart(item) {
@@ -37,9 +38,24 @@ function removeFromCart(item) {
         
     </div>
     <p id = "total">${price(cart)}</p>
+    <form action="">
+      <label for="coupon">Input Coupon Code</label>
+      <input type="text" name="coupon" id="coupon" />
+      <button type="submit">Submit Code</button>
+    </form>
     <button id = "co"> Checkout</button>`;
   let cI = document.getElementById("cart_items");
   createCart(cart, cI);
+  document.querySelector("form").addEventListener("submit", function (event) {
+  event.preventDefault();
+  let x = document.querySelector("#coupon");
+  if (codes[x.value]) {
+    const p = document.getElementById("total");
+    const t = price(cart) * codes[x.value];
+    p.innerHTML = t;
+  }
+  x.value = "";
+});
 }
 function price(cart) {
   let p = 0;
@@ -104,7 +120,6 @@ vc.addEventListener("click", function () {
 });
 
 function createCart(cart, container) {
-  
   const p = document.getElementById("total");
   p.innerHTML = price(cart);
   const ec = document.getElementById("ec");
@@ -129,3 +144,15 @@ function createCart(cart, container) {
     }),
   );
 }
+
+
+document.querySelector("form").addEventListener("submit", function (event) {
+  event.preventDefault();
+  let x = document.querySelector("#coupon");
+  if (codes[x.value]) {
+    const p = document.getElementById("total");
+    const t = price(cart) * codes[x.value];
+    p.innerHTML = t;
+  }
+  x.value = "";
+});
