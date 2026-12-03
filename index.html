@@ -7,11 +7,47 @@
   </head>
   <body>
     <button id="vc">View Cart</button>
+
     <section class="shero">
       <div class="hero">
         <h1 id="hhead">Sam's Shoe Store</h1>
         <h2 id="hshead">For all your footwear needs</h2>
       </div>
+    </section>
+    <section id="filters">
+      <label for="fill" class="lfill">Filters:</label>
+      <select name="fill" class="fill" id = "fill">
+        <option value="">None</option>
+        <option value="price">Price</option>
+        <option value="brand">Brand</option>
+        <option value="size">Size</option>
+      </select>
+      <section id="filtersc">
+        <div id="fprice">
+          <label for="fillp" class="lfill">Filters:</label>
+          <select name="fillp" class="fill" id = "fillp">
+            <option value="5-1">$50-$100</option>
+            <option value="1-15">$101-$150</option>
+            <option value="15+">$151+</option>
+          </select>
+        </div>
+        <div id="fbrand">
+          <label for="fillb" class="lfill">Filters:</label>
+          <select name="fillb" class="fill" id = "fillb">
+            <option value="price">Price</option>
+            <option value="brand">Brand</option>
+            <option value="size">Size</option>
+          </select>
+        </div>
+        <div id="fsize">
+          <label for="fills" class="lfill">Filters:</label>
+          <select name="fills" class="fill" id = "fills">
+            <option value="price">Price</option>
+            <option value="brand">Brand</option>
+            <option value="size">Size</option>
+          </select>
+        </div>
+      </section>
     </section>
     <section class="cards"></section>
     <section id="cart">

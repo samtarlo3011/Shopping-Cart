@@ -187,3 +187,27 @@
 #coupon{
   color: white;
 }
+.fill{
+  display: flex;
+  width: 20rem;
+  height: 5rem;
+  font-size: 3rem;
+}
+.lfill{
+  font-size: 3rem;
+}
+#filters{
+  display:flex;
+  flex-direction: row;
+}
+#filtersc{
+  display:grid;
+}
+#fprice, 
+#fbrand, 
+#fsize{
+  display:none;
+  flex-direction: row;
+  grid-row: 1;
+  grid-column: 1;
+}
