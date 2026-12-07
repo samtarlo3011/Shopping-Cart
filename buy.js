@@ -165,3 +165,23 @@ fill.addEventListener("change", (event) => {
   let selection = document.getElementById(selfill);
   selection.style.display = "flex";
 });
+
+const size = document.getElementById("fills");
+size.addEventListener("change", (event) => {
+  let selfill = size.value;
+  document.querySelector(".cards").innerHTML = "";
+  list.forEach((shoe) => {
+    if (shoe.size == selfill) {
+      inject(shoe, document.querySelector(".cards"));
+      const buttons = document.querySelectorAll(".buy");
+      buttons.forEach((button) =>
+        button.addEventListener("click", function (event) {
+          addToCart(
+            cart,
+            list[event.target.closest(".card").getAttribute("data-item")],
+          );
+        }),
+      );
+    }
+  });
+});
