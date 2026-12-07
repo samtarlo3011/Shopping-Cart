@@ -203,9 +203,9 @@
 #filtersc{
   display:grid;
 }
-#fprice, 
-#fbrand, 
-#fsize{
+#price, 
+#brand, 
+#size{
   display:none;
   flex-direction: row;
   grid-row: 1;

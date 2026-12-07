@@ -47,15 +47,15 @@ function removeFromCart(item) {
   let cI = document.getElementById("cart_items");
   createCart(cart, cI);
   document.querySelector("form").addEventListener("submit", function (event) {
-  event.preventDefault();
-  let x = document.querySelector("#coupon");
-  if (codes[x.value]) {
-    const p = document.getElementById("total");
-    const t = price(cart) * codes[x.value];
-    p.innerHTML = t;
-  }
-  x.value = "";
-});
+    event.preventDefault();
+    let x = document.querySelector("#coupon");
+    if (codes[x.value]) {
+      const p = document.getElementById("total");
+      const t = price(cart) * codes[x.value];
+      p.innerHTML = t;
+    }
+    x.value = "";
+  });
 }
 function price(cart) {
   let p = 0;
@@ -145,7 +145,6 @@ function createCart(cart, container) {
   );
 }
 
-
 document.querySelector("form").addEventListener("submit", function (event) {
   event.preventDefault();
   let x = document.querySelector("#coupon");
@@ -155,4 +154,14 @@ document.querySelector("form").addEventListener("submit", function (event) {
     p.innerHTML = t;
   }
   x.value = "";
+});
+
+const fill = document.getElementById("fill");
+fill.addEventListener("change", (event) => {
+  let selfill = fill.value;
+  document.getElementById("price").style.display = "none";
+  document.getElementById("size").style.display = "none";
+  document.getElementById("brand").style.display = "none";
+  let selection = document.getElementById(selfill);
+  selection.style.display = "flex";
 });
