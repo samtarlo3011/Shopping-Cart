@@ -99,16 +99,20 @@ function injectC(item, container) {
       </div>`,
   );
 }
-list.forEach((shoe) => inject(shoe, document.querySelector(".cards")));
-const buttons = document.querySelectorAll(".buy");
-buttons.forEach((button) =>
-  button.addEventListener("click", function (event) {
-    addToCart(
-      cart,
-      list[event.target.closest(".card").getAttribute("data-item")],
-    );
-  }),
-);
+function startup(list) {
+  document.querySelector(".cards").innerHTML = ""
+  list.forEach((shoe) => inject(shoe, document.querySelector(".cards")));
+  const buttons = document.querySelectorAll(".buy");
+  buttons.forEach((button) =>
+    button.addEventListener("click", function (event) {
+      addToCart(
+        cart,
+        list[event.target.closest(".card").getAttribute("data-item")],
+      );
+    }),
+  );
+}
+startup(list);
 
 const cartView = document.getElementById("cart");
 
@@ -158,6 +162,7 @@ document.querySelector("form").addEventListener("submit", function (event) {
 
 const fill = document.getElementById("fill");
 fill.addEventListener("change", (event) => {
+  startup(list);
   let selfill = fill.value;
   document.getElementById("price").style.display = "none";
   document.getElementById("size").style.display = "none";
@@ -169,19 +174,47 @@ fill.addEventListener("change", (event) => {
 const size = document.getElementById("fills");
 size.addEventListener("change", (event) => {
   let selfill = size.value;
-  document.querySelector(".cards").innerHTML = "";
-  list.forEach((shoe) => {
-    if (shoe.size == selfill) {
-      inject(shoe, document.querySelector(".cards"));
-      const buttons = document.querySelectorAll(".buy");
-      buttons.forEach((button) =>
-        button.addEventListener("click", function (event) {
-          addToCart(
-            cart,
-            list[event.target.closest(".card").getAttribute("data-item")],
-          );
-        }),
-      );
-    }
-  });
+  if (selfill === "all") {
+    startup(list);
+  } else {
+    document.querySelector(".cards").innerHTML = "";
+    list.forEach((shoe) => {
+      if (shoe.size == selfill) {
+        inject(shoe, document.querySelector(".cards"));
+        const buttons = document.querySelectorAll(".buy");
+        buttons.forEach((button) =>
+          button.addEventListener("click", function (event) {
+            addToCart(
+              cart,
+              list[event.target.closest(".card").getAttribute("data-item")],
+            );
+          }),
+        );
+      }
+    });
+  }
 });
+const brand = document.getElementById("fillb");
+brand.addEventListener("change", (event) => {
+  let selfill = brand.value;
+  if (selfill === "all") {
+    startup(list);
+  } else {
+    document.querySelector(".cards").innerHTML = "";
+    list.forEach((shoe) => {
+      if (shoe.brand == selfill) {
+        inject(shoe, document.querySelector(".cards"));
+        const buttons = document.querySelectorAll(".buy");
+        buttons.forEach((button) =>
+          button.addEventListener("click", function (event) {
+            addToCart(
+              cart,
+              list[event.target.closest(".card").getAttribute("data-item")],
+            );
+          }),
+        );
+      }
+    });
+  }
+});
+
