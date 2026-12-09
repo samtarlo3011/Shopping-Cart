@@ -164,7 +164,6 @@ const fill = document.getElementById("fill");
 fill.addEventListener("change", (event) => {
   startup(list);
   let selfill = fill.value;
-  document.getElementById("price").style.display = "none";
   document.getElementById("size").style.display = "none";
   document.getElementById("brand").style.display = "none";
   let selection = document.getElementById(selfill);
